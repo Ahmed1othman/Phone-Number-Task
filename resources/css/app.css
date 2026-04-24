@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Custom styles for the phone number application */
+.phone-number-app {
+    @apply min-h-screen bg-gradient-to-br from-gray-50 to-gray-100;
+}
+
+.card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200;
+}
+
+.btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 shadow-sm;
+}
+
+.btn-secondary {
+    @apply bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200;
+}
+
+.form-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200;
+}
+
+.table-hover tr:hover {
+    @apply bg-gray-50 transition-colors duration-150;
+}
+
+.badge-valid {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800;
+}
+
+.badge-invalid {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800;
+}
+
+.stat-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6 transition-shadow duration-200 hover:shadow-md;
+}
+
+.loading-spinner {
+    @apply inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600;
+}
+
+/* Custom scrollbar for tables */
+.table-container {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e0 #f7fafc;
+}
+
+.table-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f7fafc;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #a0aec0;
+}
+
+/* Responsive table improvements */
+@media (max-width: 768px) {
+    .responsive-table {
+        @apply text-sm;
+    }
+
+    .responsive-table th,
+    .responsive-table td {
+        @apply px-3 py-2;
+    }
+}
+
+/* Animation for filter changes */
+.filter-transition {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Custom pagination styling */
+.pagination {
+    @apply flex items-center space-x-1;
+}
+
+.pagination a,
+.pagination span {
+    @apply px-3 py-2 text-sm leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 transition-colors duration-200;
+}
+
+.pagination a:first-child,
+.pagination span:first-child {
+    @apply rounded-l-md;
+}
+
+.pagination a:last-child,
+.pagination span:last-child {
+    @apply rounded-r-md;
+}
+
+.pagination .current {
+    @apply bg-blue-50 border-blue-500 text-blue-600;
+}
